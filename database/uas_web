@@ -1,0 +1,32 @@
+CREATE DATABASE IF NOT EXISTS uas_web CHARACTER SET utf8mb4;
+USE uas_web;
+
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nama VARCHAR(100) NOT NULL,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  role ENUM('admin','user') NOT NULL DEFAULT 'user'
+);
+
+CREATE TABLE artikel (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  judul VARCHAR(150) NOT NULL,
+  kategori VARCHAR(50) NOT NULL,
+  isi TEXT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO users (nama, username, password, role) VALUES
+('Administrator', 'admin', '$2y$10$9BnyH8DshHQycxlds6Hx5.NQeicyh3/INfXFg7AmA.ZhURnnX6TVO', 'admin'),
+('Pengguna', 'user', '$2y$10$r7KIkvh7ltffhrPO165iOO.ptmVsOqerlvu9ef0Kp5BF9GM5wvIr2', 'user');
+
+INSERT INTO artikel (judul, kategori, isi) VALUES
+('Mengenal OOP pada PHP', 'Teknologi', 'Ini adalah contoh isi artikel tentang Mengenal OOP pada PHP.'),
+('Dasar Routing dengan .htaccess', 'Teknologi', 'Ini adalah contoh isi artikel tentang Dasar Routing dengan .htaccess.'),
+('Desain Mobile First', 'Teknologi', 'Ini adalah contoh isi artikel tentang Desain Mobile First.'),
+('Tips Belajar Efektif', 'Pendidikan', 'Ini adalah contoh isi artikel tentang Tips Belajar Efektif.'),
+('Persiapan Menghadapi UAS', 'Pendidikan', 'Ini adalah contoh isi artikel tentang Persiapan Menghadapi UAS.'),
+('Manfaat Lari Pagi', 'Olahraga', 'Ini adalah contoh isi artikel tentang Manfaat Lari Pagi.'),
+('Futsal Antar Kelas', 'Olahraga', 'Ini adalah contoh isi artikel tentang Futsal Antar Kelas.'),
+('Agenda Kampus', 'Lainnya', 'Ini adalah contoh isi artikel tentang Agenda Kampus.');
